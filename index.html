@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distance Calculator</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ Distance Calculator</h1>
+            <p>Calculate distances between any two places on Earth</p>
+        </div>
+
+        <div class="content">
+            <div class="error" id="error"></div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="origin">Starting Point</label>
+                    <input type="text" id="origin" placeholder="Enter origin (e.g., New York, USA)">
+                    <div class="suggestions" id="originSuggestions"></div>
+                </div>
+                <div class="input-group">
+                    <label for="destination">Destination</label>
+                    <input type="text" id="destination" placeholder="Enter destination (e.g., Los Angeles, USA)">
+                    <div class="suggestions" id="destinationSuggestions"></div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="calculate-btn" onclick="calculateDistance()">Calculate Distance</button>
+                <button class="clear-btn" onclick="clearAll()">Clear</button>
+            </div>
+
+            <div id="map"></div>
+
+            <div class="results" id="results">
+                <div class="result-item">
+                    <span class="result-label">Straight Line Distance:</span>
+                    <span class="result-value" id="distance">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Route Distance:</span>
+                    <span class="result-value" id="routeDistance">-</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Estimated Duration:</span>
+                    <span class="result-value" id="duration">-</span>
+                </div>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Calculating route...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
